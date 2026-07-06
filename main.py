@@ -6,11 +6,11 @@ flights_db = [
 
 from fastapi import FastAPI, status, HTTPException
 from pydantic import BaseModel, Field
+from datetime import datetime, timezone
+from typing import List, Optional, Any
 
 app = FastAPI()
 
-from datetime import datetime, timezone
-from typing import List, Optional, Any
 
 
 class FlightBase(BaseModel):
@@ -41,7 +41,6 @@ def _generate_api_response(
     data: Optional[Any] = None,
     error: Optional[str] = None,
 ) -> ApiResponse:
-    """Helper function to generate a standardized API response."""
     return ApiResponse(
         statusCode=status_code,
         message=message,
@@ -51,3 +50,21 @@ def _generate_api_response(
         path=path,
     )
 
+
+@app.get("/flights", response_model=ApiResponse)
+def get_flights(status: Optional[str] = None) -> ApiResponse:
+    1
+    if status:
+        filtered_flights = [flight for flight in flights_db if flight["status"] == status]
+    else:
+        filtered_flights = flights_db
+    
+    return _generate_api_response(
+        status_code=200,
+        message="Lấy danh sách chuyến bay thành công!",
+        data=filtered_flights,
+        path="/flights",
+    )
+
+@app.post("/flights",response_model=ApiResponse )
+def post_flights()
